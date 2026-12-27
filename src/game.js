@@ -55,7 +55,7 @@ function farTile(m,x,z){let b=null,bd=-1;for(let i=0;i<30;i++){const tx=Math.flo
 const P=id=>G?.pl.find(p=>p.id===id);
 
 // ───────── 네트워크: 방장이 판정하고 나머지는 전달받는다 ─────────
-const PRE='ward7-v2-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const PRE='ward7-v3-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const cast=(m,ex)=>{for(const [id,c] of conns)if(id!==ex&&c.open)c.send(m)};
 const emit=e=>{cast({t:'e',e});onEv(e)};
 const act=a=>{if(isHost)hostAct(0,a);else if(hostConn?.open)hostConn.send({t:'a',a})};
@@ -100,7 +100,7 @@ function hostAct(id,a){if(!G||G.ended)return;const p=P(id),m=G.m;if(!p)return;co
   if(a.k==='ready'){if(!p.ready)emit({k:'rd',id});return}if(!G.go)return;
   if(a.k==='door'){const d=m.doors[i];if(d&&near(p,d,3.6)){emit({k:'door',i,o:!d.open});noise(p,6,.35)}}
   if(a.k==='take'){const t=m.items[i];if(t&&!t.taken&&t.in===undefined&&near(p,t,3.6)&&(t.k==='note'||p.inv.length<SLOTS))emit({k:'take',i,id})}
-  if(a.k==='search'){const c=m.conts[i];if(c&&!c.open&&near(p,c,3.6)){emit({k:'cont',i,id});noise(p,5,.5);if(c.has!==null)emit({k:p.inv.length<SLOTS||m.items[c.has].k==='note'?'take':'spill',i:c.has,id})}}
+  if(a.k==='search'){const c=m.conts[i];if(c&&!c.open&&near(p,c,3.6)){emit({k:'cont',i,id});noise(p,5,.5);if(c.has!==null)emit({k:'show',i:c.has,c:i})}}
   if(a.k==='use'&&p.inv.includes(i)&&['bat','pill'].includes(m.items[i].k))emit({k:'use',i,id});
   if(a.k==='drop'&&p.inv.includes(i))emit({k:'drop',i,id,x:p.tx??p.x,z:p.tz??p.z});
   if(a.k==='put'&&p.inv.includes(i)&&m.items[i].k==='key'&&near(p,m.exit,4.5)){emit({k:'put',i,id});if(G.put>=m.nKeys)emit({k:'open'})}
@@ -160,7 +160,8 @@ function onEv(e){const m=G.m,L=G.L,p=P(e.id),mine=e.id===me;
     if(t.k==='key'){Snd.key([t.x,1,t.z]);const n=m.items.filter(q=>q.k==='key'&&!q.taken).length;msg(mine?`열쇠를 주웠다. 정문까지 가져가서 꽂아야 한다. ${n?`아직 ${n}개가 남아 있다.`:''}`:`${p?.name}: 열쇠를 주웠다.${n?` 아직 ${n}개가 남아 있다.`:''}`,3.5);if(mine)G.dir.next=Math.min(G.dir.next,rnd(1.5,7)),G.dir.want=true;rage()}
     else if(mine){Snd.item();if(t.k==='bat')msg('건전지를 챙겼다.',2);if(t.k==='pill')msg('안정제를 챙겼다.',2);if(t.k==='note'){L.note=true;$('ntxt').textContent=NOTES[t.n];$('note').classList.add('on')}}
     if(t.k==='note'&&!mine)msg(`${p?.name}: 쪽지 발견`,2)}
-  if(e.k==='spill'){const t=m.items[e.i];t.in=undefined;t.y=t.y+.04;t.mesh.position.set(t.x,t.y,t.z);t.mesh.visible=true;if(mine)msg('손이 가득 차서 위에 올려 두었다.',2.5)}
+  // 서랍을 열면 물건이 보이기만 한다. 집을지는 직접 고른다
+  if(e.k==='show'){const t=m.items[e.i],c=m.conts[e.c],o=c.dp/2+.12;t.in=undefined;t.slot=c;t.x=c.x+c.fx*o;t.z=c.z+c.fz*o;t.y=c.base.y+(c.k==='desk'?.16:c.h*.34)*.3+.02;t.mesh.rotation.y=c.rot;t.mesh.position.set(t.x,t.y,t.z);t.mesh.visible=true}
   if(e.k==='use'){const t=m.items[e.i];p.inv=p.inv.filter(i=>i!==e.i);if(mine){if(t.k==='bat'){L.bat=Math.min(100,L.bat+45);Snd.item();msg('건전지를 갈아 끼웠다.',2)}else{L.san=Math.min(100,L.san+40);Snd.pill();msg('안정제를 삼켰다. 조금 진정된다.',2.5)}}}
   if(e.k==='drop'){p.inv=p.inv.filter(i=>i!==e.i);lay({i:e.i,x:e.x,y:.05,z:e.z});Snd.item([e.x,.2,e.z]);rage()}
   if(e.k==='put'){const t=m.items[e.i];p.inv=p.inv.filter(i=>i!==e.i);t.put=true;m.exit.lights[G.put].color.setHex(0x30ff60);t.mesh.position.set(m.exit.x+((m.nKeys-1)/2-G.put)*.16,2.16,m.exit.z-.24);t.mesh.rotation.set(Math.PI/2,0,Math.PI/2);t.mesh.visible=true;G.put++;Snd.insert([m.exit.x,1.2,m.exit.z]);const n=m.nKeys-G.put;msg(n?`찰칵. 자물쇠 ${n}개가 남았다.`:'마지막 자물쇠가 풀렸다.',3)}
@@ -180,7 +181,7 @@ function onEv(e){const m=G.m,L=G.L,p=P(e.id),mine=e.id===me;
   if(e.k==='esc'){p.inv=[];p.st='out';if(p.g)p.g.visible=false;Snd.open();msg(mine?'밖이다.':`${p.name} 탈출.`,3)}
   if(e.k==='end')finish(e);hud(true)}
 // 바닥이나 가구 위에 다시 놓기
-function lay(q){const t=G.m.items[q.i];t.taken=false;t.in=undefined;t.x=q.x;t.y=q.y;t.z=q.z;t.mesh.position.set(q.x,q.y,q.z);t.mesh.visible=true}
+function lay(q){const t=G.m.items[q.i];t.taken=false;t.in=undefined;t.slot=null;t.x=q.x;t.y=q.y;t.z=q.z;t.mesh.position.set(q.x,q.y,q.z);t.mesh.visible=true}
 function lose(p,re){p.inv=[];for(const q of re||[])lay(q);rage()}
 // 열쇠가 전부 사람 손에 들어오면 그것이 날뛴다
 function rage(){const on=G.m.items.every(i=>i.k!=='key'||i.taken);if(on===G.rage)return;G.rage=on;for(const l of G.m.lamps)l.red=on;if(on){Snd.alarm();G.L.stat=1;msg('마지막 열쇠다. 그것이 안다. 정문으로 뛰어.',5,1)}}
@@ -228,7 +229,7 @@ function collide(L){const r=.27;for(let k=0;k<2;k++)for(const b of G.m.boxes){if
 function target(){const L=G.L,m=G.m;if(L.hid>=0)return{a:{k:'out'},s:'나가기',h:0};let b=null,bs=0;const v=new THREE.Vector3();cam.getWorldDirection(v);
   const T0=(x,y,z,r,a,s,h,min=.8)=>{const dx=x-cam.position.x,dy=y-cam.position.y,dz=z-cam.position.z,d=Math.hypot(dx,dy,dz)||1;if(d>r)return;const c=(dx*v.x+dy*v.y+dz*v.z)/d;const sc=c-d*.03;if(c>min&&sc>bs){bs=sc;b={a,s,h,x,z}}};
   for(const d of m.doors){T0(d.x,1.3,d.z,2.1,{k:'door',i:d.id},d.open?'문 닫기':'문 열기',0,.72)}
-  for(const c of m.conts)if(!c.open)T0(c.x,Math.min(c.h,.9),c.z,2.2,{k:'search',i:c.id},'수색하기',1.3,.76);
+  for(const c of m.conts)if(!c.open)T0(c.x,Math.min(c.h,.9),c.z,2.2,{k:'search',i:c.id},'서랍 열기',.3,.76);
   for(const l of m.lockers)T0(l.x,1.4,l.z,2.1,{k:'hide',i:l.id},G.pl.some(p=>p.hid===l.id)?'누군가 있다':'숨기',0,.74);
   for(const t of m.items)if(!t.taken&&t.in===undefined)T0(t.x,t.y,t.z,2.4,{k:'take',i:t.id},{key:'열쇠 줍기',bat:'건전지 줍기',pill:'안정제 줍기',note:'쪽지 읽기'}[t.k],0,.88);
   for(const p of G.pl)if(p.st==='down'&&p!==G.me)T0(p.x,.3,p.z,2.6,{k:'rev',i:p.id},p.name+' 일으키기',3.5,.7);
@@ -284,7 +285,7 @@ function visuals(dt){const L=G.L,m=G.m,M=G.mon,k=Math.min(1,dt*12);
   const md=hyp(M.x-L.x,M.z-L.z),mm=muf(M.x,M.z);if(vis){M.fd=(M.fd||0)+Math.min(ms,1);if(M.fd>(M.sp>3?1.25:.85)){M.fd=0;Snd.drag([M.x,.1,M.z],mm)}Snd.breath([M.x,1.8,M.z],M.st==='chase'?1.1:.6,mm)}else Snd.breath(null,0,true);
   if(G.gh.visible)pose(G.gh,now,G.dir.app?.k==='rush'&&G.dir.app.seen>.5?6:0,'ghoul');
   for(const d of m.doors){const t=d.open?1.75*(d.o?(d.dir||1):-(d.dir||1)):0;d.ang+=(t-d.ang)*Math.min(1,dt*7);d.mesh.rotation.y=d.ang}
-  for(const c of m.conts){const t=c.open?.26:0;c.sl=(c.sl||0)+(t-(c.sl||0))*Math.min(1,dt*8);c.mesh.position.set(c.base.x+c.fx*c.sl,c.base.y,c.base.z+c.fz*c.sl)}
+  for(const c of m.conts){const t=c.open?.26:0;c.sl=(c.sl||0)+(t-(c.sl||0))*Math.min(1,dt*8);c.mesh.position.set(c.base.x+c.fx*c.sl,c.base.y,c.base.z+c.fz*c.sl);const i=c.has===null?null:m.items[c.has];if(i&&i.slot===c&&!i.taken)i.mesh.position.set(i.x-c.fx*(.26-c.sl),i.y,i.z-c.fz*(.26-c.sl))}
   // 카메라
   let v=L,py=L.yaw,pp=L.pitch,vx=L.x,vz=L.z,h=L.cr?.95:1.62,roll=0;const st=G.me.st;
   if((st==='dead'||st==='out')&&L.catchT<=0){const a=G.pl.filter(p=>p.st==='alive'&&p!==G.me);if(a.length){const s=a[L.spec%a.length];vx=s.x;vz=s.z;py=s.yaw;pp=s.pitch;h=s.cr?.95:1.62;s.g.visible=false;$('ptxt').textContent=`${s.name}의 시점 · 클릭해서 전환`}else if(st==='dead'){h=.3;roll=1.2}}

@@ -97,16 +97,16 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 <div id="lerr" role="status"></div><button id="bstart">시작하기</button><button id="bleave">나가기</button></div></div>
 <div class="scr" id="brief"><div><h2>들어가기 전에</h2>
 <div>병동에 흩어진 열쇠를 찾아 정문에 모두 꽂고 나가세요. 그것에게 잡히면 안 됩니다.</div>
-<div class="g"><div class="mo"><h3>조작</h3><ul><li>화면 왼쪽을 끌면 이동, 오른쪽을 끌면 둘러보기</li><li><kbd>손</kbd>문, 줍기, 숨기. 길게 누르면 수색과 열쇠 꽂기</li><li><kbd>달리기</kbd>빠르지만 시끄럽다. 다시 누르면 걷기</li><li><kbd>앉기</kbd>조용히 웅크리기. 다시 누르면 일어서기</li><li><kbd>아래 칸</kbd>누르면 손에 들고, 한 번 더 누르면 사용</li></ul></div>
+<div class="g"><div class="mo"><h3>조작</h3><ul><li>화면 왼쪽을 끌면 이동, 오른쪽을 끌면 둘러보기</li><li><kbd>손</kbd>문, 줍기, 숨기. 길게 누르면 서랍 열기와 열쇠 꽂기</li><li><kbd>달리기</kbd>빠르지만 시끄럽다. 다시 누르면 걷기</li><li><kbd>앉기</kbd>조용히 웅크리기. 다시 누르면 일어서기</li><li><kbd>아래 칸</kbd>누르면 손에 들고, 한 번 더 누르면 사용</li></ul></div>
 <div class="pc"><h3>조작</h3><ul>
 <li><kbd>W A S D</kbd>이동, 마우스로 둘러보기</li><li><kbd>Shift</kbd>달리기. 빠르지만 시끄럽다</li><li><kbd>C</kbd>웅크리기. 다시 누르면 일어서기</li>
-<li><kbd>E</kbd>문, 줍기, 숨기</li><li><kbd>E</kbd>길게 눌러 서랍 수색, 열쇠 꽂기</li><li><kbd>1~6</kbd>물건 고르기. <b>클릭</b>하면 사용</li><li><kbd>G</kbd>든 물건 버리기</li><li><kbd>F</kbd>손전등 켜고 끄기</li></ul></div>
-<div><h3>열쇠 찾기</h3><ul><li>침대와 책상 위, 바닥, 서랍 속에 있다. 서랍은 수색해야 나온다.</li><li>주운 물건은 아래 칸에 들어온다. 6개까지 든다.</li><li>열쇠를 손에 들고 정문 앞에서 하나씩 꽂는다. 여러 번 나눠 와도 된다.</li><li>잡히면 가진 것을 모두 잃는다. 열쇠는 병동 어딘가에 다시 나타난다.</li><li>건전지는 손전등을, 안정제는 정신력을 채운다.</li></ul></div>
+<li><kbd>E</kbd>문, 줍기, 숨기</li><li><kbd>E</kbd>살짝 길게 눌러 서랍 열기, 길게 눌러 열쇠 꽂기</li><li><kbd>1~6</kbd>물건 고르기. <b>클릭</b>하면 사용</li><li><kbd>G</kbd>든 물건 버리기</li><li><kbd>F</kbd>손전등 켜고 끄기</li></ul></div>
+<div><h3>열쇠 찾기</h3><ul><li>침대와 책상 위, 바닥, 서랍 속에 있다. 서랍은 열어 보고 필요한 것만 집는다.</li><li>주운 물건은 아래 칸에 들어온다. 6개까지 든다.</li><li>열쇠를 손에 들고 정문 앞에서 하나씩 꽂는다. 여러 번 나눠 와도 된다.</li><li>잡히면 가진 것을 모두 잃는다. 열쇠는 병동 어딘가에 다시 나타난다.</li><li>건전지는 손전등을, 안정제는 정신력을 채운다.</li></ul></div>
 <div><h3>살아남기</h3><ul><li>시작한 방은 안전하다. 그것은 들어오지 못한다.</li><li>불빛이 깜빡이면 그것이 가까이 있다.</li><li>쫓기면 모퉁이를 돌아 따돌린 뒤 철제 사물함에 숨는다. 숨는 걸 들키면 끌려 나온다.</li><li>정신력이 낮으면 헛것이 보인다. 불 켜진 곳에서 회복된다.</li><li id="blife"></li></ul></div></div>
 <button id="bready">준비 완료</button></div></div>
 <div class="scr" id="pause"><div><h2 id="pt">잠시 멈춤</h2>
 <button id="bresume">화면을 눌러 들어가기</button>
-<div class="keys pc"><b>WASD</b> 이동 · <b>Shift</b> 달리기(시끄러움) · <b>C</b> 웅크리기(조용함)<br><b>E</b> 상호작용, 길게 눌러 수색 · <b>1~6</b> 물건 고르기, 클릭해서 사용 · <b>G</b> 버리기 · <b>F</b> 손전등 · <b>Esc</b> 메뉴</div>
+<div class="keys pc"><b>WASD</b> 이동 · <b>Shift</b> 달리기(시끄러움) · <b>C</b> 웅크리기(조용함)<br><b>E</b> 상호작용, 길게 눌러 서랍 열기 · <b>1~6</b> 물건 고르기, 클릭해서 사용 · <b>G</b> 버리기 · <b>F</b> 손전등 · <b>Esc</b> 메뉴</div>
 <button id="bquit">처음 화면으로</button></div></div>
 <div class="scr" id="note"><div id="ntxt"></div></div>
 <div class="scr" id="end"><div><h2 id="et"></h2><div id="es" style="white-space:pre-line"></div><button id="bagain">다시 하기</button><button id="bhome">처음 화면으로</button></div></div>
