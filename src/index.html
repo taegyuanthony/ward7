@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7병동</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#d9d6c8;--dim:#98968a;--blood:#c22a1e;--line:#d9d6c844}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:17px/1.6 'Gowun Batang','Batang','Malgun Gothic',serif;overflow:hidden;user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.scr{position:fixed;inset:0;display:none;z-index:5;overflow:auto}
+.scr.on{display:flex}
+h1,h2{font-family:'East Sea Dokdo','Batang',serif;font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(80px,min(17vw,20vh),200px);color:#e6e1d0;text-shadow:0 0 40px #000}
+h2{font-size:64px}
+button,input,select{font:inherit;color:inherit;min-height:44px}
+button{background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;font-size:21px}
+button:hover,button:focus-visible{color:#fff;outline:0;text-decoration:underline;text-decoration-color:var(--blood);text-decoration-thickness:3px;text-underline-offset:6px}
+button:disabled{opacity:.4;cursor:default;text-decoration:none}
+input[type=text]{background:#000a;border:0;border-bottom:2px solid var(--line);padding:4px 8px;width:100%;user-select:text}
+input[type=text]:focus{outline:0;border-color:var(--blood)}
+select{background:#0b0c0b;border:0;border-bottom:2px solid var(--line);padding:4px 8px}
+input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
+#title{background:linear-gradient(90deg,#000d 0,#0008 38%,#0000 70%)}
+#title>div,#lobby>div{padding:2vh 5vw;width:min(520px,100%);display:flex;flex-direction:column;gap:8px;margin:auto 0}
+#title .opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;font-size:15px}#title{scrollbar-width:none}#title p{margin:0;color:var(--dim)}
+.row{display:flex;gap:14px;align-items:center}.row>*{flex:1}.row>button{flex:none}
+#lobby{background:linear-gradient(90deg,#000e 0,#000a 45%,#0002 80%)}
+#code{font-size:52px;letter-spacing:.12em;line-height:1.1;user-select:text}
+#plist{list-style:none;margin:0;padding:0}#plist li{padding:4px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+#plist i{color:var(--dim);font-style:normal}
+#err,#lerr{color:#ff8b7c;min-height:1.6em}
+#pause,#end{background:#000c;align-items:center;justify-content:center;text-align:center}
+#pause>div,#end>div{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:540px;padding:24px}
+#pause button,#end button{text-align:center}
+.keys{color:var(--dim);font-size:16px}.keys b{color:var(--ink)}
+#note{align-items:center;justify-content:center;background:#0009;pointer-events:none}
+#note div{background:#c9bf9f;color:#1d1812;padding:42px 38px;width:min(440px,90vw);transform:rotate(-1.5deg);white-space:pre-line;font-size:18px;box-shadow:0 0 90px #000}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:2;text-shadow:0 1px 4px #000}
+#hud.on{display:block}
+#dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff8}
+#prompt{position:absolute;left:0;right:0;top:63%;text-align:center}
+#hold{width:140px;height:3px;margin:8px auto;background:#fff3;visibility:hidden}#hold i{display:block;height:100%;width:0;background:var(--ink)}
+#keysh{position:absolute;right:28px;bottom:22px;font-size:24px;text-align:right}
+#bars{position:absolute;left:28px;bottom:24px;width:170px;font-size:14px}
+.bar{height:3px;background:#fff2;margin:2px 0 8px}.bar i{display:block;height:100%;background:var(--ink)}
+#team{position:absolute;left:28px;top:22px;font-size:15px}
+#msg{position:absolute;left:8vw;right:8vw;top:18%;text-align:center;font-size:21px;opacity:0;transition:opacity .6s}
+#msg.on{opacity:1}#msg.w{font:46px 'East Sea Dokdo','Batang',serif;color:#d8301f}
+#slits{position:fixed;inset:0;z-index:1;display:none;pointer-events:none;background:linear-gradient(90deg,#000 0 18%,#0000 26% 74%,#000 82%),repeating-linear-gradient(0deg,#020302 0 4.5vh,#0000 5.2vh 12.5vh,#020302 13.2vh)}
+#black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .5s}
+</style></head><body>
+<canvas id="c"></canvas><div id="slits"></div><div id="black"></div>
+<div id="hud"><div id="dot"></div><div id="prompt"><span id="ptxt"></span><div id="hold"><i></i></div></div>
+<div id="team"></div><div id="msg"></div><div id="keysh"></div>
+<div id="bars">손전등<div class="bar"><i id="bb"></i></div>체력<div class="bar"><i id="bs"></i></div>정신력<div class="bar"><i id="bn"></i></div></div></div>
+<div class="scr" id="title"><div>
+<h1>7병동</h1>
+<p>열쇠를 모아 정문을 여세요. 그것은 소리를 듣습니다.</p>
+<input type="text" id="name" maxlength="10" placeholder="이름" aria-label="이름">
+<button id="bsolo">혼자 들어가기</button>
+<button id="bhost">방 만들기 (2~4인)</button>
+<div class="row"><input type="text" id="jc" maxlength="5" placeholder="방 코드 5자리" aria-label="방 코드"><button id="bjoin">참가하기</button></div>
+<div id="err" role="status"></div>
+<div class="opts"><label>난이도 <select id="diff"><option value="0">쉬움</option><option value="1" selected>보통</option><option value="2">악몽</option></select></label>
+<label>마우스 감도<input type="range" id="osens" min="0.3" max="3" step="0.1"></label>
+<label>소리 크기<input type="range" id="ovol" min="0" max="1" step="0.05"></label>
+<label>화면 밝기<input type="range" id="obri" min="0.6" max="2" step="0.1"></label></div>
+<p style="font-size:14px">갑작스러운 큰 소리와 번쩍임이 나옵니다. 광과민성이 있거나 심장이 약하면 하지 마세요. 헤드폰을 권합니다.</p>
+</div></div>
+<div class="scr" id="lobby"><div><h2>대기실</h2><div>친구에게 이 코드를 알려주세요</div><div id="code"></div><ul id="plist"></ul>
+<div id="lerr" role="status"></div><button id="bstart">시작하기</button><button id="bleave">나가기</button></div></div>
+<div class="scr" id="pause"><div><h2 id="pt">잠시 멈춤</h2>
+<button id="bresume">화면을 눌러 들어가기</button>
+<div class="keys"><b>WASD</b> 이동 · <b>Shift</b> 달리기(시끄러움) · <b>C</b> 웅크리기(조용함)<br><b>E</b> 상호작용, 길게 눌러 수색 · <b>F</b> 손전등 · <b>Esc</b> 메뉴</div>
+<button id="bquit">처음 화면으로</button></div></div>
+<div class="scr" id="note"><div id="ntxt"></div></div>
+<div class="scr" id="end"><div><h2 id="et"></h2><div id="es" style="white-space:pre-line"></div><button id="bagain">다시 하기</button><button id="bhome">처음 화면으로</button></div></div>
+<script src="three.min.js"></script><script src="peerjs.min.js"></script>
+<script src="audio.js"></script><script src="world.js"></script><script src="game.js"></script>
+</body></html>
