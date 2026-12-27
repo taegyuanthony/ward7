@@ -617,7 +617,7 @@ function local(dt){const L=G.L,p=G.me,al=p.st==='alive'&&L.catchT<=0;let mv=0;
     let lit=G.m.lamps.some(l=>l.v>.5&&hyp(l.x-L.x,l.z-L.z)<4),pal=G.pl.some(q=>q!==p&&q.st==='alive'&&hyp(q.x-L.x,q.z-L.z)<6),dark=!lit&&!(L.fl&&L.bat>0);
     L.san+=dt*(-.22+(lit?.55:0)+(pal?.22:0)-(dark?.55:0));const M=G.mon;if(G.mon.g.visible&&inView(M.x,M.z,.6)&&hyp(M.x-L.x,M.z-L.z)<16)L.san-=dt*5;L.san=cl(L.san,3,100);
     interact(dt)}else{$('ptxt').textContent='';$('hold').style.visibility='hidden'}
-  p.x=L.hid>=0?p.x:L.x;p.z=L.hid>=0?p.z:L.z;p.yaw=L.yaw;p.pitch=L.pitch;p.fl=L.fl&&L.bat>0;p.cr=L.cr;p.mv=mv;
+  p.x=L.hid>=0?p.x:L.x;p.z=L.hid>=0?p.z:L.z;p.tx=p.x;p.tz=p.z;p.yaw=L.yaw;p.pitch=L.pitch;p.fl=L.fl&&L.bat>0;p.cr=L.cr;p.mv=mv;
   L.send=(L.send||0)-dt;if(!isHost&&L.send<=0&&hostConn?.open){L.send=.06;hostConn.send({t:'p',x:L.x,z:L.z,y:L.yaw,i:L.pitch,f:p.fl,c:p.cr,m:mv})}}
 
 // ───────── 화면 갱신 ─────────
