@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes">
 <title>7병동</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Gowun+Batang:wght@400;700&display=swap">
 <style>
@@ -33,7 +33,7 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 #pause>div,#end>div{display:flex;flex-direction:column;gap:12px;align-items:center;max-width:540px;padding:24px}
 #pause button,#end button{text-align:center}
 .keys{color:var(--dim);font-size:16px}.keys b{color:var(--ink)}
-#brief{background:#000d;z-index:6}
+#brief{background:#050606f7;z-index:6}
 #brief>div{margin:auto;padding:20px 24px;width:min(980px,100%)}
 #brief h2{margin-bottom:6px}#brief h3{margin:0 0 6px;font-size:19px;color:#fff}
 #brief .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px 44px;margin:14px 0}
@@ -46,8 +46,25 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 #hud.on{display:block}
 #dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:#fff8}
 #prompt{position:absolute;left:0;right:0;top:63%;text-align:center}
+#ptxt:not(:empty){background:#000a;padding:3px 10px;border-radius:3px}
 #hold{width:140px;height:3px;margin:8px auto;background:#fff3;visibility:hidden}#hold i{display:block;height:100%;width:0;background:var(--ink)}
-#keysh{position:absolute;right:28px;bottom:22px;font-size:24px;text-align:right}
+#keysh{position:absolute;right:28px;top:20px;font-size:20px;text-align:right}
+#inv{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto}
+#inv button{position:relative;width:54px;height:54px;min-height:0;padding:7px;background:#0009;border:1px solid #fff2;border-radius:4px;touch-action:none}
+#inv button.on{border:2px solid var(--ink);background:#2229;padding:6px}#inv b{position:absolute;left:5px;top:0;font-size:13px;font-weight:400;color:var(--dim)}#inv svg{display:block;width:100%;height:100%}
+#iname{position:absolute;left:0;right:0;bottom:78px;text-align:center;font-size:15px;color:var(--ink)}
+#touch{position:fixed;inset:0;z-index:1;display:none;touch-action:none}#touch.on{display:block}
+#tpad,#tlook{position:absolute;top:0;bottom:0;left:0;width:42%;touch-action:none}#tlook{left:42%;width:58%}
+#tnub{position:fixed;width:0;height:0;display:none;pointer-events:none}#tnub.on{display:block}#tnub::before{content:'';position:absolute;left:-56px;top:-56px;width:112px;height:112px;border-radius:50%;border:2px solid #fff3}#tnub i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;background:#fff4}
+#touch button{position:absolute;width:58px;height:58px;padding:0;text-align:center;border-radius:50%;background:#0007;border:1px solid #fff4;font:14px 'Malgun Gothic',sans-serif;touch-action:none;text-decoration:none;color:var(--ink)}#touch button.act{background:#d9d6c8cc;color:#111}
+#touch #te{right:calc(24px + env(safe-area-inset-right));bottom:96px;width:84px;height:84px;font-size:20px}#touch #trun{right:calc(122px + env(safe-area-inset-right));bottom:88px}#touch #tcr{right:calc(122px + env(safe-area-inset-right));bottom:156px}#touch #tfl{right:calc(38px + env(safe-area-inset-right));bottom:192px}#touch #tdrop{right:calc(24px + env(safe-area-inset-right));bottom:26px;width:52px;height:52px}#touch #tmenu{right:calc(20px + env(safe-area-inset-right));top:52px;width:48px;height:48px}
+#turn{display:none}
+.touch #hud{padding:0}.touch #bars{bottom:auto;top:16px;left:calc(18px + env(safe-area-inset-left));width:112px;font-size:13px;line-height:1.3}.touch #team{left:calc(150px + env(safe-area-inset-left));top:16px}.touch #keysh{font-size:16px;top:16px;right:calc(20px + env(safe-area-inset-right))}
+.touch #inv{bottom:10px}.touch #inv button{width:46px;height:46px}.touch #iname{bottom:60px;font-size:13px}.touch #msg{font-size:17px}.touch #msg.w{font-size:34px}.touch .pc,html:not(.touch) .mo{display:none!important}.touch .scr{touch-action:pan-y}
+.touch h1{font-size:58px}.touch h2{font-size:34px}
+.touch body{font-size:14px}.touch .scr button{font-size:17px}.touch #title>div,.touch #lobby>div{width:min(400px,100%);padding-left:calc(24px + env(safe-area-inset-left));gap:4px}.touch input{font-size:16px}
+.touch #brief>div{padding:12px calc(20px + env(safe-area-inset-left))}.touch #brief .g{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 22px;margin:8px 0}.touch #brief ul{font-size:13px;line-height:1.4}.touch #brief li{padding:2px 0}.touch #brief h3{font-size:15px;margin:0 0 2px}.touch #brief kbd{font-size:12px;padding:0 5px;margin-right:5px}.touch #code{font-size:36px}.touch #note div{padding:20px 26px;font-size:15px}
+@media(orientation:portrait){.touch #turn.on{display:flex;position:fixed;inset:0;z-index:9;background:#000e;align-items:center;justify-content:center;text-align:center;font-size:22px;padding:24px}}
 #bars{position:absolute;left:28px;bottom:24px;width:170px;font-size:14px}
 .bar{height:3px;background:#fff2;margin:2px 0 8px}.bar i{display:block;height:100%;background:var(--ink)}
 #team{position:absolute;left:28px;top:22px;font-size:15px}
@@ -58,11 +75,13 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 </style></head><body>
 <canvas id="c"></canvas><div id="slits"></div><div id="black"></div>
 <div id="hud"><div id="dot"></div><div id="prompt"><span id="ptxt"></span><div id="hold"><i></i></div></div>
-<div id="team"></div><div id="msg"></div><div id="keysh"></div>
+<div id="iname"></div><div id="inv"></div><div id="team"></div><div id="msg"></div><div id="keysh"></div>
 <div id="bars">손전등<div class="bar"><i id="bb"></i></div>체력<div class="bar"><i id="bs"></i></div>정신력<div class="bar"><i id="bn"></i></div></div></div>
+<div id="touch"><div id="tpad"></div><div id="tlook"></div><div id="tnub"><i></i></div><button id="te">손</button><button id="trun">달리기</button><button id="tcr">앉기</button><button id="tfl">손전등</button><button id="tdrop">버리기</button><button id="tmenu">메뉴</button></div>
+<div id="turn" class="on">휴대폰을 가로로 돌려 주세요</div>
 <div class="scr" id="title"><div>
 <h1>7병동</h1>
-<p>열쇠를 모아 정문을 여세요. 그것은 소리를 듣습니다.</p>
+<p>열쇠를 찾아 정문에 꽂으세요.</p>
 <input type="text" id="name" maxlength="10" placeholder="이름" aria-label="이름">
 <div class="row" style="justify-content:space-between"><button id="bsolo">혼자 들어가기</button><button id="bhow">게임 방법</button></div>
 <button id="bhost">방 만들기 (2~4인)</button>
@@ -72,24 +91,25 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 <label>마우스 감도<input type="range" id="osens" min="0.3" max="3" step="0.1"></label>
 <label>소리 크기<input type="range" id="ovol" min="0" max="1" step="0.05"></label>
 <label>화면 밝기<input type="range" id="obri" min="0.6" max="2" step="0.1"></label></div>
-<p style="font-size:14px">갑작스러운 큰 소리와 번쩍임이 나옵니다. 광과민성이 있거나 심장이 약하면 하지 마세요. 헤드폰을 권합니다.</p>
+<p style="font-size:14px">큰 소리와 번쩍임이 갑자기 나옵니다. 광과민성이 있거나 심장이 약하면 하지 마세요.</p>
 </div></div>
 <div class="scr" id="lobby"><div><h2>대기실</h2><div>친구에게 이 코드를 알려주세요</div><div id="code"></div><ul id="plist"></ul>
 <div id="lerr" role="status"></div><button id="bstart">시작하기</button><button id="bleave">나가기</button></div></div>
 <div class="scr" id="brief"><div><h2>들어가기 전에</h2>
-<div>병동에 흩어진 열쇠를 전부 모아 정문을 열고 나가세요. 그것에게 잡히면 안 됩니다.</div>
-<div class="g"><div><h3>조작</h3><ul>
-<li><kbd>W A S D</kbd>이동, 마우스로 둘러보기</li><li><kbd>Shift</kbd>달리기. 빠르지만 시끄럽다</li><li><kbd>C</kbd>누르는 동안 웅크리기. 조용하다</li>
-<li><kbd>E</kbd>문, 줍기, 숨기</li><li><kbd>E</kbd>길게 눌러 서랍 수색, 정문 열기</li><li><kbd>F</kbd>손전등 켜고 끄기</li><li><kbd>Esc</kbd>메뉴</li></ul></div>
-<div><h3>열쇠 찾기</h3><ul><li>침대와 책상 위, 바닥, 서랍 속에 있다. 서랍은 수색해야 나온다.</li><li>남은 개수는 오른쪽 아래에 나온다.</li><li>다 모으면 시작한 방의 정문으로 돌아가 E를 길게 누른다.</li><li>건전지는 손전등을, 안정제는 정신력을 채운다.</li></ul></div>
-<div><h3>살아남기</h3><ul><li>불빛이 깜빡이면 그것이 가까이 있다.</li><li>쫓기면 모퉁이를 돌아 따돌린 뒤 철제 사물함에 숨는다. 숨는 걸 들키면 끌려 나온다.</li><li>정신력이 낮으면 헛것이 보인다. 불 켜진 곳에서 회복된다.</li><li id="blife"></li></ul></div></div>
+<div>병동에 흩어진 열쇠를 찾아 정문에 모두 꽂고 나가세요. 그것에게 잡히면 안 됩니다.</div>
+<div class="g"><div class="mo"><h3>조작</h3><ul><li>화면 왼쪽을 끌면 이동, 오른쪽을 끌면 둘러보기</li><li><kbd>손</kbd>문, 줍기, 숨기. 길게 누르면 수색과 열쇠 꽂기</li><li><kbd>달리기</kbd>빠르지만 시끄럽다. 다시 누르면 걷기</li><li><kbd>앉기</kbd>조용히 웅크리기. 다시 누르면 일어서기</li><li><kbd>아래 칸</kbd>누르면 손에 들고, 한 번 더 누르면 사용</li></ul></div>
+<div class="pc"><h3>조작</h3><ul>
+<li><kbd>W A S D</kbd>이동, 마우스로 둘러보기</li><li><kbd>Shift</kbd>달리기. 빠르지만 시끄럽다</li><li><kbd>C</kbd>웅크리기. 다시 누르면 일어서기</li>
+<li><kbd>E</kbd>문, 줍기, 숨기</li><li><kbd>E</kbd>길게 눌러 서랍 수색, 열쇠 꽂기</li><li><kbd>1~6</kbd>물건 고르기. <b>클릭</b>하면 사용</li><li><kbd>G</kbd>든 물건 버리기</li><li><kbd>F</kbd>손전등 켜고 끄기</li></ul></div>
+<div><h3>열쇠 찾기</h3><ul><li>침대와 책상 위, 바닥, 서랍 속에 있다. 서랍은 수색해야 나온다.</li><li>주운 물건은 아래 칸에 들어온다. 6개까지 든다.</li><li>열쇠를 손에 들고 정문 앞에서 하나씩 꽂는다. 여러 번 나눠 와도 된다.</li><li>잡히면 가진 것을 모두 잃는다. 열쇠는 병동 어딘가에 다시 나타난다.</li><li>건전지는 손전등을, 안정제는 정신력을 채운다.</li></ul></div>
+<div><h3>살아남기</h3><ul><li>시작한 방은 안전하다. 그것은 들어오지 못한다.</li><li>불빛이 깜빡이면 그것이 가까이 있다.</li><li>쫓기면 모퉁이를 돌아 따돌린 뒤 철제 사물함에 숨는다. 숨는 걸 들키면 끌려 나온다.</li><li>정신력이 낮으면 헛것이 보인다. 불 켜진 곳에서 회복된다.</li><li id="blife"></li></ul></div></div>
 <button id="bready">준비 완료</button></div></div>
 <div class="scr" id="pause"><div><h2 id="pt">잠시 멈춤</h2>
 <button id="bresume">화면을 눌러 들어가기</button>
-<div class="keys"><b>WASD</b> 이동 · <b>Shift</b> 달리기(시끄러움) · <b>C</b> 웅크리기(조용함)<br><b>E</b> 상호작용, 길게 눌러 수색 · <b>F</b> 손전등 · <b>Esc</b> 메뉴</div>
+<div class="keys pc"><b>WASD</b> 이동 · <b>Shift</b> 달리기(시끄러움) · <b>C</b> 웅크리기(조용함)<br><b>E</b> 상호작용, 길게 눌러 수색 · <b>1~6</b> 물건 고르기, 클릭해서 사용 · <b>G</b> 버리기 · <b>F</b> 손전등 · <b>Esc</b> 메뉴</div>
 <button id="bquit">처음 화면으로</button></div></div>
 <div class="scr" id="note"><div id="ntxt"></div></div>
 <div class="scr" id="end"><div><h2 id="et"></h2><div id="es" style="white-space:pre-line"></div><button id="bagain">다시 하기</button><button id="bhome">처음 화면으로</button></div></div>
 <script src="three.min.js"></script><script src="peerjs.min.js"></script>
-<script src="audio.js"></script><script src="world.js"></script><script src="game.js"></script>
+<script src="sfx.js"></script><script src="audio.js"></script><script src="world.js"></script><script src="ghoul.js"></script><script src="game.js"></script>
 </body></html>
