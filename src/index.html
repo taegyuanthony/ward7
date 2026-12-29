@@ -53,6 +53,11 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 #inv button{position:relative;width:54px;height:54px;min-height:0;padding:7px;background:#0009;border:1px solid #fff2;border-radius:4px;touch-action:none}
 #inv button.on{border:2px solid var(--ink);background:#2229;padding:6px}#inv b{position:absolute;left:5px;top:0;font-size:13px;font-weight:400;color:var(--dim)}#inv svg{display:block;width:100%;height:100%}
 #iname{position:absolute;left:0;right:0;bottom:78px;text-align:center;font-size:15px;color:var(--ink)}
+#arrows{position:absolute;left:50%;top:50%}#arrows>div{position:absolute;width:130px;margin:-26px -65px;text-align:center;font-size:14px;line-height:1.2}#arrows svg{display:block;width:46px;margin:0 auto 4px;animation:ar 1s infinite alternate}@keyframes ar{to{opacity:.45}}
+#dev{z-index:7;background:#000a;justify-content:flex-end}#dev>div{width:min(430px,100%);min-height:100%;height:max-content;background:#0c0f0ef5;padding:18px 20px;font:15px/1.5 'Malgun Gothic',sans-serif}
+#dev header{display:flex;justify-content:space-between;align-items:center}#dev h2{font:700 20px 'Malgun Gothic',sans-serif}#dev h3{width:100%;margin:12px 0 0;font-size:14px;font-weight:400;color:var(--dim)}
+#dev section,#dwho{display:flex;flex-wrap:wrap;gap:6px}#dev button{font-size:15px;padding:4px 12px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:#1a1f1d}#dev button:hover{background:#2b3330;text-decoration:none}#dev #dwho button.on{border:2px solid currentColor;background:#2b3330}
+#dsay{display:flex;gap:6px;margin-top:14px}#dlog{min-height:1.5em;margin-top:8px;color:#a9c7a4}
 #touch{position:fixed;inset:0;z-index:1;display:none;touch-action:none}#touch.on{display:block}
 #tpad,#tlook{position:absolute;top:0;bottom:0;left:0;width:42%;touch-action:none}#tlook{left:42%;width:58%}
 #tnub{position:fixed;width:0;height:0;display:none;pointer-events:none}#tnub.on{display:block}#tnub::before{content:'';position:absolute;left:-56px;top:-56px;width:112px;height:112px;border-radius:50%;border:2px solid #fff3}#tnub i{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;background:#fff4}
@@ -74,7 +79,7 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 #black{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .5s}
 </style></head><body>
 <canvas id="c"></canvas><div id="slits"></div><div id="black"></div>
-<div id="hud"><div id="dot"></div><div id="prompt"><span id="ptxt"></span><div id="hold"><i></i></div></div>
+<div id="hud"><div id="dot"></div><div id="arrows"></div><div id="prompt"><span id="ptxt"></span><div id="hold"><i></i></div></div>
 <div id="iname"></div><div id="inv"></div><div id="team"></div><div id="msg"></div><div id="keysh"></div>
 <div id="bars">손전등<div class="bar"><i id="bb"></i></div>체력<div class="bar"><i id="bs"></i></div>정신력<div class="bar"><i id="bn"></i></div></div></div>
 <div id="touch"><div id="tpad"></div><div id="tlook"></div><div id="tnub"><i></i></div><button id="te">손</button><button id="trun">달리기</button><button id="tcr">앉기</button><button id="tfl">손전등</button><button id="tdrop">버리기</button><button id="tmenu">메뉴</button></div>
@@ -107,7 +112,11 @@ input[type=range]{accent-color:var(--blood);width:100%;min-height:28px}
 <div class="scr" id="pause"><div><h2 id="pt">잠시 멈춤</h2>
 <button id="bresume">화면을 눌러 들어가기</button>
 <div class="keys pc"><b>WASD</b> 이동 · <b>Shift</b> 달리기(시끄러움) · <b>C</b> 웅크리기(조용함)<br><b>E</b> 상호작용, 길게 눌러 서랍 열기 · <b>1~6</b> 물건 고르기, 클릭해서 사용 · <b>G</b> 버리기 · <b>F</b> 손전등 · <b>Esc</b> 메뉴</div>
+<button id="bdev">개발자 패널 (F2)</button>
 <button id="bquit">처음 화면으로</button></div></div>
+<div class="scr" id="dev"><div><header><h2>개발자 패널</h2><button type="button" id="dclose">닫기 (F2)</button></header>
+<h3>누구에게</h3><div id="dwho"></div><div id="dact"></div>
+<form id="dsay"><input type="text" id="dtxt" maxlength="40" placeholder="모두의 화면에 띄울 글자" aria-label="모두의 화면에 띄울 글자"><button>띄우기</button></form><div id="dlog" role="status"></div></div></div>
 <div class="scr" id="note"><div id="ntxt"></div></div>
 <div class="scr" id="end"><div><h2 id="et"></h2><div id="es" style="white-space:pre-line"></div><button id="bagain">다시 하기</button><button id="bhome">처음 화면으로</button></div></div>
 <script src="three.min.js"></script><script src="peerjs.min.js"></script>
